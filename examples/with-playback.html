@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record and listen back</title>
+<body>
+<!-- BEGIN EMBED -->
+<div style="display:inline-grid;max-width:100%;gap:2.5rem;justify-items:center;vertical-align:middle">
+  <recording-button></recording-button>
+  <div hidden style="width:100%;text-align:center;font:15px/1.5 system-ui">
+    <audio controls aria-label="Latest voice recording" style="display:block;width:100%;margin-bottom:0.75rem"></audio>
+    <a download>Download recording</a>
+  </div>
+  <script src="../recording-button.js"></script>
+  <script>
+    (() => {
+      const group = document.currentScript.parentElement;
+      const button = group.querySelector('recording-button');
+      const audio = group.querySelector('audio');
+      const link = group.querySelector('a');
+      button.addEventListener('recordingstart', () => audio.pause());
+      button.addEventListener('recordingcomplete', ({ detail: blob }) => {
+        if (audio.src) URL.revokeObjectURL(audio.src);
+        const url = URL.createObjectURL(blob);
+        const formats = { 'audio/mp4': 'm4a', 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/wav': 'wav' };
+        const ext = formats[blob.type.split(';')[0]] || 'audio';
+        link.download = 'voice-' + Date.now() + '.' + ext;
+        link.href = audio.src = url;
+        link.parentElement.hidden = false;
+      });
+    })();
+  </script>
+</div>
+<!-- END EMBED -->
+</body>
+</html>
