@@ -1,0 +1,37 @@
+* {box-sizing:border-box}
+body {margin:0;text-align:center;color:#171719;background:#fafcfc;font:16px/1.5 system-ui,sans-serif;
+  display:grid;min-height:100vh;min-height:100svh;grid-template-rows:1fr auto}
+main {align-self:center;padding:50px 0 12px;overflow:hidden}
+h1 {letter-spacing:-.073em;font-size:clamp(52px,8vw,78px);line-height:1.1;margin:0}
+p {color:#606266;margin:10px 0 0;letter-spacing:-.02em}
+header p {font-size:clamp(16px,2vw,20px)}
+.stage {position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(90px,13vh,140px) 0}
+.guide {position:relative;width:min(82vw,394px);padding:0 10px}
+.guide::before,.guide::after {content:"";position:absolute;pointer-events:none;z-index:-1}
+.guide::before {inset:0 -100vw;border-block:1px dashed #cbd0d2;mask-image:linear-gradient(to right,transparent 25%,black 44% 56%,transparent 75%)}
+.guide::after {inset:-90px 0;border-inline:1px dashed #cbd0d2;mask-image:linear-gradient(transparent,black 30% 70%,transparent)}
+i {position:absolute;top:0;left:0;translate:-50% -50%;width:13px;height:13px}
+i::before,i::after {content:"";position:absolute;inset:6px 0;background:#999fa1}
+i::after {transform:rotate(90deg)}
+i:nth-child(even){left:100%}
+i:nth-child(n+3){top:100%}
+recording-button {display:block;width:100%;min-height:44px}
+#result {margin:0 auto 18px;font-size:14px}
+audio {display:block;margin:0 auto 10px;max-width:90vw}
+a {color:inherit;text-underline-offset:3px}
+.privacy,footer,#notice {font-size:14px}
+nav {margin:20px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+button {font:600 14px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:9px;background:white;
+ color:#191a1c;border:1px solid #d5d7d9;border-radius:14px;padding:0 17px;height:48px;box-shadow:0 2px 4px #15171809}
+button:first-child {color:white;background:#18191a;border-color:#18191a}
+button:hover {box-shadow:0 3px 8px #15171824}
+button:active {transform:translateY(1px)}
+button:focus-visible,a:focus-visible {outline:3px solid #1659cf;outline-offset:4px}
+svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer {color:#62636a;padding:12px 6px 24px}
+footer span {padding:0 .35em}
+footer a {text-decoration-color:#b4b7bb}
+#notice {min-height:24px;max-width:38ch;margin:14px auto 0;padding-inline:12px}
+textarea {width:min(440px,90vw);height:100px}
+body:has(recording-button[data-error]) .stage {padding-bottom:195px}
+@media(max-width:410px){button{padding-inline:11px;gap:6px;font-size:13px}footer{font-size:12px}}
