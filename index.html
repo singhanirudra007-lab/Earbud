@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earbud · Voice recording button</title>
+  <meta name="description" content="Try Earbud, a voice recording button for the web. Copy the HTML or the instructions for your coding agent.">
+  <link rel="stylesheet" href="./docs/demo.css">
+  <script src="./recording-button.js" defer></script>
+  <script src="./docs/demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Earbud</h1>
+      <p>A voice recording button for the web.</p>
+    </header>
+    <section class="stage" aria-label="Try Earbud">
+      <div class="guide">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+        <recording-button></recording-button>
+      </div>
+    </section>
+    <div id="result" hidden>
+      <audio controls aria-label="Latest voice recording"></audio>
+      <a download>Download recording</a>
+    </div>
+    <p class="privacy">Your recording stays in this tab.</p>
+    <nav aria-label="Install Earbud">
+      <button data-file="embed.txt">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7l-5 5 5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>
+        Copy HTML
+      </button>
+      <button data-file="agent-prompt.txt">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4c-1 7-2 8-8 9 6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM18 1v7M14.5 4.5h7"/></svg>
+        Copy AI prompt
+      </button>
+    </nav>
+    <p role="status" id="notice"></p>
+    <textarea hidden readonly aria-label="Select and copy this text"></textarea>
+    <noscript>Enable JavaScript to use Earbud.</noscript>
+  </main>
+  <footer>By Anirudra Singh <span>·</span> <a href="README.md">README</a> <span>·</span> <a href="ARTWORK.md">Artwork terms</a></footer>
+</body>
+</html>
